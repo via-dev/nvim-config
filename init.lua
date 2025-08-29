@@ -64,16 +64,26 @@ vim.o.path = "**"
 vim.o.wrap = true
 vim.o.linebreak = true
 vim.o.clipboard = "unnamedplus"
-
+vim.o.guifont = "Hack_Nerd_Font_Mono:h10"
 vim.o.showmode = false
 vim.g.have_nerd_font = true
--- vim.g.mapleader = "<space>"
--- vim.g.maplocalleader = "<space>"
 vim.opt.list = true
 vim.opt.listchars = { tab = ". ", trail = "#", nbsp = "␣" }
 vim.o.hlsearch = true
-vim.keymap.set("n", "<leader>aw", "<cmd>e ~/wiki/index.adoc<cr>")
 vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>")
-vim.keymap.set("n", "<C-n>", "<CMD>lua MiniFiles.open()<CR>", { desc = "Open file browser" })
+vim.keymap.set("n", "<C-n>", "<CMD>Oil<CR>", { desc = "Open file browser" })
+
+vim.g.python3_host_prog = "python"
+
+vim.diagnostic.config({
+	-- Use the default configuration
+	-- virtual_lines = true,
+
+	-- Alternatively, customize specific options
+	virtual_lines = {
+		-- Only show virtual line diagnostics for the current cursor line
+		current_line = true,
+	},
+})
 
 require("lsp")

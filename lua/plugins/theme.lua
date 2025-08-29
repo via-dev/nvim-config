@@ -5,7 +5,7 @@ return {
 		lazy = false,
 		priority = 1000,
 		config = function()
-			require("nightcity").setup({ style = "afterlife" })
+			require("nightcity").setup({ style = "kabuki" })
 			vim.cmd([[ colo nightcity ]])
 		end,
 	},

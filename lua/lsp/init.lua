@@ -24,7 +24,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
 	end,
 })
 
-local lsp_capabilities = require("cmp_nvim_lsp").default_capabilities()
+-- local lsp_capabilities = require("cmp_nvim_lsp").default_capabilities()
 
 local default_setup = function(server)
 	require("lspconfig")[server].setup({
@@ -34,38 +34,39 @@ end
 
 require("mason").setup({})
 require("mason-lspconfig").setup({
+	automatic_installation = {},
 	ensure_installed = {},
 	handlers = {
 		default_setup,
 	},
 })
 
-local cmp = require("cmp")
-
-cmp.setup({
-	sources = {
-		{ name = "luasnip" },
-		{ name = "nvim_lsp" },
-		{ name = "mkdnflow" },
-		{ name = "path" },
-	},
-	mapping = cmp.mapping.preset.insert({
-		-- Enter key confirms completion item
-		["<CR>"] = cmp.mapping.confirm({ select = false }),
-
-		-- Ctrl + space triggers completion menu
-		["<C-Space>"] = cmp.mapping.complete(),
-	}),
-	snippet = {
-		expand = function(args)
-			require("luasnip").lsp_expand(args.body)
-		end,
-	},
-	--- (Optional) Show source name in completion menu
-	window = {
-		completion = cmp.config.window.bordered(),
-		documentation = cmp.config.window.bordered(),
-	},
-})
-
-require("luasnip.loaders.from_vscode").lazy_load()
+-- local cmp = require("cmp")
+--
+-- cmp.setup({
+-- 	sources = {
+-- 		{ name = "luasnip" },
+-- 		{ name = "nvim_lsp" },
+-- 		{ name = "mkdnflow" },
+-- 		{ name = "path" },
+-- 	},
+-- 	mapping = cmp.mapping.preset.insert({
+-- 		-- Enter key confirms completion item
+-- 		["<CR>"] = cmp.mapping.confirm({ select = false }),
+--
+-- 		-- Ctrl + space triggers completion menu
+-- 		["<C-Space>"] = cmp.mapping.complete(),
+-- 	}),
+-- 	snippet = {
+-- 		expand = function(args)
+-- 			require("luasnip").lsp_expand(args.body)
+-- 		end,
+-- 	},
+-- 	--- (Optional) Show source name in completion menu
+-- 	window = {
+-- 		completion = cmp.config.window.bordered(),
+-- 		documentation = cmp.config.window.bordered(),
+-- 	},
+-- })
+--
+-- require("luasnip.loaders.from_vscode").lazy_load()
