@@ -214,7 +214,7 @@ vim.api.nvim_create_autocmd("FileType", {
 -- ============================================================================
 vim.pack.add({
 	"https://github.com/cryptomilk/nightcity.nvim",
-	"https://github.com/echasnovski/mini.nvim",
+	"https://github.com/nvim-mini/mini.nvim",
 	"https://github.com/ibhagwan/fzf-lua",
 	"https://github.com/nvim-tree/nvim-tree.lua",
 	{

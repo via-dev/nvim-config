@@ -15,7 +15,7 @@
     },
     "fzf-lua": {
       "rev": "c9e7b7bfbd01f949164988ee1684035468e1995c",
-      "src": "https://www.github.com/ibhagwan/fzf-lua"
+      "src": "https://github.com/ibhagwan/fzf-lua"
     },
     "mason.nvim": {
       "rev": "44d1e90e1f66e077268191e3ee9d2ac97cc18e65",
@@ -23,7 +23,7 @@
     },
     "mini.nvim": {
       "rev": "af5f75c9ce572a4d1f0c77d6fb4ea764d16c1b3c",
-      "src": "https://www.github.com/echasnovski/mini.nvim"
+      "src": "https://github.com/echasnovski/mini.nvim"
     },
     "nightcity.nvim": {
       "rev": "9f0cac722897ccc4d1ae579cc4e071a2a04f4071",
@@ -35,7 +35,7 @@
     },
     "nvim-tree.lua": {
       "rev": "4cbe79526f8bc0bdb1a500d261dc5cc1be4e77d5",
-      "src": "https://www.github.com/nvim-tree/nvim-tree.lua"
+      "src": "https://github.com/nvim-tree/nvim-tree.lua"
     },
     "nvim-treesitter": {
       "rev": "7caec274fd19c12b55902a5b795100d21531391f",
