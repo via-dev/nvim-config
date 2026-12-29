@@ -214,6 +214,7 @@ vim.api.nvim_create_autocmd("FileType", {
 -- ============================================================================
 vim.pack.add({
 	"https://github.com/cryptomilk/nightcity.nvim",
+	"https://github.com/hiphish/rainbow-delimiters.nvim",
 	"https://github.com/nvim-mini/mini.nvim",
 	"https://github.com/ibhagwan/fzf-lua",
 	"https://github.com/nvim-tree/nvim-tree.lua",
@@ -231,6 +232,14 @@ vim.pack.add({
 		version = vim.version.range("1.*"),
 	},
 	"https://github.com/L3MON4D3/LuaSnip",
+	{
+		src = "https://github.com/S1M0N38/love2d.nvim",
+		version = vim.version.range("3"),
+	},
+	{
+		src = "https://github.com/chomosuke/typst-preview.nvim",
+		version = vim.version.range("1.*"),
+	},
 })
 
 local function packadd(name)
@@ -248,6 +257,8 @@ packadd("conform.nvim")
 packadd("mason.nvim")
 packadd("blink.cmp")
 packadd("LuaSnip")
+packadd("love2d.nvim")
+packadd("typst-preview.nvim")
 
 -- ============================================================================
 -- PLUGIN CONFIGS
@@ -591,7 +602,16 @@ require("conform").setup({
 		json = { "fixjson" },
 		lua = { "stylua" },
 		nim = { "nimpretty" },
+		odin = { "odinfmt" },
 		typst = { "typstyle" },
 		yaml = { "yamlfix" },
 	},
 })
+
+require("love2d").setup({})
+vim.keymap.set("n", "<leader>vr", "<cmd>Love run<cr>", { desc = "Run LÖVE" })
+vim.keymap.set("n", "<leader>vw", "<cmd>Love watch<cr>", { desc = "Watch LÖVE" })
+vim.keymap.set("n", "<leader>vi", "<cmd>Love info<cr>", { desc = "Info LÖVE" })
+vim.keymap.set("n", "<leader>vs", "<cmd>Love stop<cr>", { desc = "Stop LÖVE" })
+vim.keymap.set("n", "<leader>vo", "<cmd>Love output<cr>", { desc = "Output panel" })
+require("typst-preview").setup({})
